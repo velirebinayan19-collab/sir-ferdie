@@ -1,0 +1,24 @@
+{% extends "app.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<h2>Users</h2>
+<div class="scroll"><table>
+  <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Locked until</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+        <td>{{ u.locked_until or "-" }}</td><td>{{ u.created_at }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<h2>Audit log (latest 50)</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Time (UTC)</th><th>Event</th><th>User</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for e in events %}
+    <tr><td>{{ e.created_at }}</td><td>{{ e.event }}</td><td>{{ e.username or "-" }}</td><td>{{ e.ip or "-" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

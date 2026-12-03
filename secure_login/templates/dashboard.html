@@ -1,0 +1,11 @@
+{% extends "app.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% if g.user.role == 'admin' %}
+<h1>yoow whats up sir</h1>
+{% else %}
+<h1>Welcome, {{ g.user.username }}</h1>
+{% endif %}
+<p>You are signed in as <strong>{{ g.user.username }}</strong> ({{ g.user.role }}).</p>
+<p>Your session ends after 15 minutes without activity.</p>
+{% endblock %}

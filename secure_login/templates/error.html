@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} {{ name }}{% endblock %}
+{% block body %}
+<main class="page">
+  <h1>{{ code }}: {{ name }}</h1>
+  <p>{% if code == 403 %}Your account does not have permission to view this page.
+     {% elif code == 400 %}The request could not be verified. Go back, reload the form and try again.
+     {% else %}We could not complete that request.{% endif %}</p>
+  <p><a href="{{ url_for('index') }}">Back to start</a></p>
+</main>
+{% endblock %}

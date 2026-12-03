@@ -1,0 +1,14 @@
+{% extends "auth.html" %}
+{% block title %}Sign in{% endblock %}
+{% block form %}
+<h2>Sign in</h2>
+<form method="post" autocomplete="on">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" maxlength="30" autocomplete="username" required autofocus>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+  <button type="submit">Sign in</button>
+</form>
+<p class="alt">No account? <a href="{{ url_for('register') }}">Create one</a></p>
+{% endblock %}

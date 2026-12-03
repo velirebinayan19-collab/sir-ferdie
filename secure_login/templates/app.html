@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="topbar">
+  <strong>Secure sign-in</strong>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    {% if g.user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="link">Sign out</button>
+    </form>
+  </nav>
+</header>
+<main class="page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<p class="flash {{ cat }}" role="alert">{{ msg }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}

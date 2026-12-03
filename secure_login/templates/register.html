@@ -1,0 +1,19 @@
+{% extends "auth.html" %}
+{% block title %}Create account{% endblock %}
+{% block form %}
+<h2>Create account</h2>
+<form method="post" autocomplete="on">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocomplete="username" required autofocus>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+  <p class="hint">At least 10 characters with a lowercase letter, an uppercase letter and a number.</p>
+  <label for="confirm">Confirm password</label>
+  <input id="confirm" name="confirm" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+  <button type="submit">Create account</button>
+</form>
+<p class="alt">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}
