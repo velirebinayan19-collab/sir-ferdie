@@ -1,22 +1,22 @@
-{% extends "base.html" %}
-{% block body %}
-<main class="split">
-  <aside class="panel">
-    <h1>Protected by CIAAA</h1>
-    <dl>
-      <dt>Confidentiality</dt><dd>Passwords are salted and hashed. Cookies are HttpOnly.</dd>
-      <dt>Integrity</dt><dd>CSRF tokens, validated input and parameterized SQL.</dd>
-      <dt>Availability</dt><dd>Repeated failures lock the account for a few minutes.</dd>
-      <dt>Authentication</dt><dd>Sessions reset on sign-in and expire when idle.</dd>
-      <dt>Authorization</dt><dd>Roles are checked against the database on every request.</dd>
-      <dt>Accountability</dt><dd>Every sign-in and denial is written to an audit log.</dd>
-    </dl>
-  </aside>
-  <section class="form-side">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for cat, msg in messages %}<p class="flash {{ cat }}" role="alert">{{ msg }}</p>{% endfor %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Auth{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="auth-card">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
     {% endwith %}
+
     {% block form %}{% endblock %}
-  </section>
-</main>
-{% endblock %}
+  </main>
+</body>
+</html>
